@@ -1,0 +1,157 @@
+import { Agent, AgentOnboarding, AgentDocument, AgentEligibility } from '@/types/agent';
+
+export const mockAgents: Agent[] = [
+  {
+    id: '1',
+    name: 'Rajesh Kumar',
+    code: 'AGT001',
+    email: 'rajesh.kumar@email.com',
+    phone: '+91 98765 43210',
+    pan_number: 'ABCDE1234F',
+    is_active: true,
+    created_at: '2024-01-10T10:00:00Z',
+  },
+  {
+    id: '2',
+    name: 'Priya Sharma',
+    code: 'AGT002',
+    email: 'priya.sharma@email.com',
+    phone: '+91 98765 43211',
+    pan_number: 'FGHIJ5678K',
+    is_active: true,
+    created_at: '2024-01-12T10:00:00Z',
+  },
+  {
+    id: '3',
+    name: 'Amit Patel',
+    code: 'AGT003',
+    email: 'amit.patel@email.com',
+    phone: '+91 98765 43212',
+    is_active: false,
+    created_at: '2024-01-15T10:00:00Z',
+  },
+  {
+    id: '4',
+    name: 'Sunita Verma',
+    code: 'AGT004',
+    email: 'sunita.verma@email.com',
+    phone: '+91 98765 43213',
+    pan_number: 'LMNOP9012Q',
+    is_active: true,
+    created_at: '2024-01-18T10:00:00Z',
+  },
+];
+
+export const mockOnboarding: AgentOnboarding[] = [
+  {
+    id: '1',
+    agent_id: '1',
+    status: 'approved',
+    kyc_verified_at: '2024-01-12T10:00:00Z',
+    training_completed_at: '2024-01-14T10:00:00Z',
+    agreement_signed_at: '2024-01-15T10:00:00Z',
+    approved_at: '2024-01-15T12:00:00Z',
+  },
+  {
+    id: '2',
+    agent_id: '2',
+    status: 'training_pending',
+    kyc_verified_at: '2024-01-14T10:00:00Z',
+  },
+  {
+    id: '3',
+    agent_id: '3',
+    status: 'rejected',
+    rejection_reasons: ['Invalid PAN card', 'Address proof not clear'],
+  },
+  {
+    id: '4',
+    agent_id: '4',
+    status: 'kyc_submitted',
+  },
+];
+
+export const mockDocuments: AgentDocument[] = [
+  {
+    id: '1',
+    agent_id: '1',
+    document_type: 'pan_card',
+    file_name: 'pan_card_rajesh.pdf',
+    file_url: '/documents/pan_card_rajesh.pdf',
+    verification_status: 'verified',
+    verified_at: '2024-01-12T10:00:00Z',
+  },
+  {
+    id: '2',
+    agent_id: '1',
+    document_type: 'aadhaar',
+    file_name: 'aadhaar_rajesh.pdf',
+    file_url: '/documents/aadhaar_rajesh.pdf',
+    verification_status: 'verified',
+    verified_at: '2024-01-12T10:00:00Z',
+  },
+  {
+    id: '3',
+    agent_id: '2',
+    document_type: 'pan_card',
+    file_name: 'pan_card_priya.pdf',
+    file_url: '/documents/pan_card_priya.pdf',
+    verification_status: 'verified',
+    verified_at: '2024-01-14T10:00:00Z',
+  },
+  {
+    id: '4',
+    agent_id: '4',
+    document_type: 'pan_card',
+    file_name: 'pan_card_sunita.pdf',
+    file_url: '/documents/pan_card_sunita.pdf',
+    verification_status: 'uploaded',
+  },
+  {
+    id: '5',
+    agent_id: '4',
+    document_type: 'aadhaar',
+    file_name: 'aadhaar_sunita.pdf',
+    file_url: '/documents/aadhaar_sunita.pdf',
+    verification_status: 'pending',
+  },
+];
+
+export const mockEligibility: AgentEligibility[] = [
+  {
+    id: '1',
+    agent_id: '1',
+    lender_id: '1',
+    product_id: '1',
+    is_eligible: true,
+    criteria_met: { kyc_verified: true, training_completed: true },
+    evaluated_at: '2024-01-16T10:00:00Z',
+  },
+  {
+    id: '2',
+    agent_id: '1',
+    lender_id: '1',
+    product_id: '2',
+    is_eligible: true,
+    criteria_met: { kyc_verified: true, training_completed: true },
+    evaluated_at: '2024-01-16T10:00:00Z',
+  },
+  {
+    id: '3',
+    agent_id: '1',
+    lender_id: '2',
+    product_id: '3',
+    is_eligible: false,
+    criteria_met: { kyc_verified: true, training_completed: false },
+    evaluated_at: '2024-01-16T10:00:00Z',
+  },
+  {
+    id: '4',
+    agent_id: '2',
+    lender_id: '1',
+    product_id: '1',
+    is_eligible: false,
+    criteria_met: { kyc_verified: true, training_completed: false },
+    evaluated_at: '2024-01-15T10:00:00Z',
+  },
+];
